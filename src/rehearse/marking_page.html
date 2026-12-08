@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+@@HEAD@@
+<title>Marking: @@MARKER@@</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1d2329; background: #f3f5f6; }
+  header { position: sticky; top: 0; z-index: 1; background: #1d2329; color: #fff;
+    display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; padding: .6rem 1rem; }
+  header progress { flex: 1; min-width: 6rem; }
+  button { font: inherit; padding: .35rem .9rem; border-radius: 6px; border: 1px solid #8b969f;
+    background: #fff; color: #1d2329; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1rem;
+    padding: 1rem; align-items: start; }
+  @media (max-width: 60rem) { main { grid-template-columns: minmax(0, 1fr); } }
+  #pages img { width: 100%; display: block; background: #fff; border: 1px solid #cfd6dc;
+    margin-bottom: 1rem; }
+  section { background: #fff; border: 1px solid #cfd6dc; border-radius: 8px; padding: 1rem;
+    margin-bottom: 1rem; }
+  h1 { font-size: 1.15rem; margin: 0; }
+  fieldset { border: 0; border-top: 1px solid #cfd6dc; margin: 0; padding: .8rem 0; min-width: 0; }
+  legend { float: left; width: 100%; padding: 0; }
+  .tag { font-size: .8rem; font-weight: 600; background: #e4e9ec; border-radius: 4px;
+    padding: .05rem .4rem; margin-right: .3rem; }
+  .accept { clear: both; color: #4b5760; font-size: .92rem; margin: .2rem 0; }
+  .choices { clear: both; display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .4rem; }
+  .choices label { border: 1px solid #8b969f; border-radius: 6px; padding: .25rem .8rem;
+    cursor: pointer; }
+  .choices label:has(:checked) { background: #1d2329; color: #fff; border-color: #1d2329; }
+  .choices label:has(:focus-visible) { outline: 3px solid #4a90d9; }
+  .warning { background: #fff3cd; padding: .5rem 1rem; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <strong id="count"></strong>
+  <progress id="progress" aria-label="Answers marked"></progress>
+  <button id="previous" type="button">Previous</button>
+  <button id="next" type="button">Next</button>
+  <button id="unmarked" type="button">Next unmarked</button>
+  <button id="save" type="button">Save marks</button>
+</header>
+<p class="warning" id="warning" hidden>This browser does not remember your marks. Use "Save marks"
+before you close the page.</p>
+<main>
+  <div id="pages"></div>
+  <div>
+    <section>
+      <details id="rules"><summary><strong>How to mark</strong></summary><ul>@@RULES@@</ul>
+      <p>Your choices are remembered in this browser. At the end press "Save marks" and send back
+      the file.</p></details>
+    </section>
+    <section id="question"></section>
+  </div>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+let current = 0;
+let marks = {};
+try {
+  marks = JSON.parse(localStorage.getItem(data.key) || "{}");
+  if (!Object.keys(marks).length) $("rules").open = true;
+} catch { $("warning").hidden = false; }
+
+const steps = (answer) => data.questions[answer.question].steps;
+const isDone = (answer) => steps(answer).every((s) => (marks[answer.id] || {})[s.id]);
+
+function remember() {
+  try { localStorage.setItem(data.key, JSON.stringify(marks)); }
+  catch { $("warning").hidden = false; }
+}
+
+function updateCount() {
+  const done = data.answers.filter(isDone).length;
+  $("count").textContent = `Answer ${current + 1} of ${data.answers.length} · ${done} marked`;
+  $("progress").max = data.answers.length;
+  $("progress").value = done;
+  $("previous").disabled = current === 0;
+  $("next").disabled = current === data.answers.length - 1;
+  $("unmarked").disabled = done === data.answers.length;
+}
+
+function choice(answer, step, value) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = step.id;
+  input.value = value;
+  input.checked = (marks[answer.id] || {})[step.id] === value;
+  input.addEventListener("change", () => {
+    (marks[answer.id] ||= {})[step.id] = value;
+    remember();
+    updateCount();
+  });
+  label.append(input, " " + value[0].toUpperCase() + value.slice(1));
+  return label;
+}
+
+// The HTML in `data` is escaped when the page is made, so it is safe to insert.
+function show(index) {
+  current = index;
+  const answer = data.answers[index];
+  const question = data.questions[answer.question];
+  $("pages").replaceChildren(...answer.images.map((src, i) => {
+    const image = new Image();
+    image.src = src;
+    image.alt = `Handwritten answer ${answer.id}, page ${i + 1}`;
+    return image;
+  }));
+  const box = $("question");
+  box.innerHTML = `<h1>${answer.id}: ${question.title}</h1>${question.prompt}
+    <details><summary>Solution</summary>${question.solution}</details>`;
+  for (const step of question.steps) {
+    const set = document.createElement("fieldset");
+    const unit = step.marks === 1 ? "mark" : "marks";
+    set.innerHTML = `<legend><span class="tag">${step.id} · ${step.marks} ${unit}</span>
+      ${step.final ? '<span class="tag">FINAL</span>' : ""}${step.criterion}</legend>
+      ${step.accept.map((text) => `<p class="accept">Also: ${text}</p>`).join("")}`;
+    const choices = document.createElement("div");
+    choices.className = "choices";
+    choices.append(...["yes", "no", "unreadable"].map((v) => choice(answer, step, v)));
+    set.append(choices);
+    box.append(set);
+  }
+  if (window.renderMathInElement) {
+    renderMathInElement(box, { delimiters: [{ left: "$", right: "$", display: false }] });
+  }
+  updateCount();
+  scrollTo(0, 0);
+}
+
+$("previous").onclick = () => show(current - 1);
+$("next").onclick = () => show(current + 1);
+$("unmarked").onclick = () => {
+  const order = data.answers.map((_, i) => (current + 1 + i) % data.answers.length);
+  show(order.find((i) => !isDone(data.answers[i])));
+};
+$("save").onclick = () => {
+  const rows = ["answer_id,step_id,verdict"];
+  for (const answer of data.answers) {
+    for (const step of steps(answer)) {
+      const verdict = (marks[answer.id] || {})[step.id];
+      if (verdict) rows.push([answer.id, step.id, verdict].join(","));
+    }
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" }));
+  link.download = data.marker + ".csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+};
+show(Math.max(0, data.answers.findIndex((answer) => !isDone(answer))));
+</script>
+</body>
+</html>
