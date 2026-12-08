@@ -1,4 +1,4 @@
-"""Command line entry point. Each command lives in its own module under `register`."""
+"""Test whether a model can mark handwritten maths. See docs/phase-0.md."""
 
 from __future__ import annotations
 
