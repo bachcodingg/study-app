@@ -6,10 +6,10 @@ import argparse
 import sys
 from types import ModuleType
 
-from rehearse import questions
+from rehearse import plan, questions
 from rehearse.errors import RehearseError
 
-COMMANDS: list[ModuleType] = [questions]
+COMMANDS: list[ModuleType] = [questions, plan]
 
 
 def build_parser() -> argparse.ArgumentParser:
