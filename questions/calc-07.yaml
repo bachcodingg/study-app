@@ -1,0 +1,32 @@
+id: calc-07
+course: calculus
+title: Related rates of a ladder
+minutes: 9
+prompt: |
+  A 5 m ladder leans against a vertical wall. Its foot slides away from the wall at 0.6 m/s. How
+  fast is the top sliding down when the foot is 3 m from the wall? Give a positive speed.
+solution: |
+  $x^2 + y^2 = 25$. Differentiate in $t$: $2x x' + 2y y' = 0$.
+  When $x = 3$, $y = 4$, so $y' = -\dfrac{x x'}{y} = -\dfrac{3 \cdot 0.6}{4} = -0.45$.
+  The top slides down at $0.45$ m/s.
+steps:
+  - id: a
+    marks: 1
+    criterion: Relates the two distances with $x^2 + y^2 = 25$.
+  - id: b
+    marks: 1
+    criterion: Differentiates the relation with respect to time, giving $2x x' + 2y y' = 0$.
+    accept:
+      - Differentiates $y = \sqrt{25 - x^2}$ with the chain rule, including $x'$.
+  - id: c
+    marks: 1
+    criterion: Finds the height $y = 4$ at that moment.
+    accept:
+      - Puts $x = 3$ into $\sqrt{25 - x^2}$ without writing 4 separately.
+  - id: d
+    marks: 1
+    criterion: The speed is 0.45 m/s (a sign that means downwards is fine).
+    final: true
+answer:
+  what: the speed in m/s, without a sign
+  values: ["0.45"]

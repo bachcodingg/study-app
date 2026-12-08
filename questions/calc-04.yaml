@@ -1,0 +1,32 @@
+id: calc-04
+course: calculus
+title: Limit at infinity with a root
+minutes: 7
+prompt: |
+  Evaluate $\displaystyle\lim_{x \to \infty} \left(\sqrt{x^2 + 6x} - x\right)$.
+solution: |
+  Multiply by the conjugate:
+  $\displaystyle\sqrt{x^2+6x} - x = \frac{(x^2 + 6x) - x^2}{\sqrt{x^2+6x} + x} = \frac{6x}{\sqrt{x^2+6x} + x}$.
+  Divide by $x > 0$: $\displaystyle\frac{6}{\sqrt{1 + 6/x} + 1} \to \frac{6}{2} = 3$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Multiplies and divides by the conjugate $\sqrt{x^2+6x} + x$.
+    accept:
+      - Factors out $x$ and uses an expansion of $\sqrt{1 + 6/x}$.
+      - Completes the square, $x^2 + 6x = (x+3)^2 - 9$.
+  - id: b
+    marks: 1
+    criterion: Simplifies the numerator to $6x$ over the right denominator.
+    accept:
+      - Writes $\sqrt{1+6/x} = 1 + 3/x + \dots$
+  - id: c
+    marks: 1
+    criterion: Handles the remaining limit properly by dividing by $x$ (writing $\sqrt{1 + 6/x}$) or an equivalent argument.
+  - id: d
+    marks: 1
+    criterion: The limit is 3.
+    final: true
+answer:
+  what: the value of the limit
+  values: ["3"]

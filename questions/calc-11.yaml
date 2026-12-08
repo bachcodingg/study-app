@@ -1,0 +1,35 @@
+id: calc-11
+course: calculus
+title: Taylor polynomial and error bound
+minutes: 12
+prompt: |
+  Let $f(x) = \ln(1 + x)$. Find the Taylor polynomial of degree 2 about $x = 0$, use it to
+  approximate $\ln 1.1$, and give an upper bound for the error.
+solution: |
+  $f(0) = 0$, $f'(x) = \frac{1}{1+x}$, $f'(0) = 1$, $f''(x) = -\frac{1}{(1+x)^2}$, $f''(0) = -1$.
+  $P_2(x) = x - \frac{x^2}{2}$, so $\ln 1.1 \approx 0.1 - 0.005 = 0.095$.
+  $f'''(x) = \frac{2}{(1+x)^3} \le 2$ on $[0, 0.1]$, so the error is at most
+  $\frac{2}{3!}(0.1)^3 \approx 0.00033$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Finds the first two derivatives of $\ln(1+x)$.
+    accept:
+      - Quotes the known series of $\ln(1+x)$.
+  - id: b
+    marks: 1
+    criterion: Builds a degree 2 polynomial from their derivatives at 0, including the factor $1/2!$ (right one is $x - x^2/2$).
+  - id: c
+    marks: 1
+    criterion: Bounds the error with the third derivative or the alternating series, using the right formula.
+  - id: d
+    marks: 1
+    criterion: Gets a correct numerical error bound, any valid bound up to 0.0004.
+  - id: e
+    marks: 1
+    criterion: The approximation is 0.095.
+    final: true
+answer:
+  what: the approximation of ln 1.1
+  values: ["0.095"]
+  tolerance: 0.001

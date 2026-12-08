@@ -1,0 +1,28 @@
+id: calc-10
+course: calculus
+title: Derivative from the definition
+minutes: 7
+prompt: |
+  Use the limit definition of the derivative to find $f'(a)$ for $f(x) = \dfrac{1}{x}$, $a \ne 0$.
+solution: |
+  $\displaystyle\frac{f(a+h) - f(a)}{h} = \frac{1}{h}\left(\frac{1}{a+h} - \frac{1}{a}\right)
+  = \frac{1}{h} \cdot \frac{-h}{a(a+h)} = \frac{-1}{a(a+h)} \to -\frac{1}{a^2}$ as $h \to 0$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Writes the difference quotient of $1/x$ at $a$ with a limit. Using the power rule instead earns nothing here.
+    accept:
+      - The form $\lim_{x \to a} \frac{1/x - 1/a}{x - a}$.
+  - id: b
+    marks: 1
+    criterion: Combines the two fractions over a common denominator, with the right sign.
+  - id: c
+    marks: 1
+    criterion: Cancels $h$ (or $x - a$) before taking the limit.
+  - id: d
+    marks: 1
+    criterion: The result is $-1/a^2$.
+    final: true
+answer:
+  what: the derivative at a, as an expression in a
+  values: ["-1/a**2"]

@@ -1,0 +1,28 @@
+id: calc-09
+course: calculus
+title: Proof with the mean value theorem
+minutes: 10
+prompt: |
+  Use the mean value theorem to prove that $|\sin a - \sin b| \le |a - b|$ for all real $a$, $b$.
+solution: |
+  If $a = b$, both sides are 0. Otherwise assume $b < a$. The sine is continuous on $[b, a]$ and
+  differentiable on $(b, a)$, so there is $c \in (b, a)$ with $\sin a - \sin b = \cos(c)\,(a - b)$.
+  Since $|\cos c| \le 1$, $|\sin a - \sin b| = |\cos c|\,|a - b| \le |a - b|$.
+steps:
+  - id: a
+    marks: 1
+    criterion: States that the sine is continuous and differentiable, so that the theorem applies.
+    accept:
+      - Saying only "differentiable everywhere" is enough, since it implies continuity.
+  - id: b
+    marks: 2
+    criterion: Applies the theorem to the sine, so that for some $c$ between $a$ and $b$ the difference $\sin a - \sin b$ equals $\cos(c)(a - b)$.
+  - id: c
+    marks: 1
+    criterion: Uses $|\cos c| \le 1$.
+  - id: d
+    marks: 1
+    criterion: Reaches the inequality by taking absolute values correctly.
+  - id: e
+    marks: 1
+    criterion: Mentions the case $a = b$ separately.

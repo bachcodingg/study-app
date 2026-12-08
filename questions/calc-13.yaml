@@ -1,0 +1,34 @@
+id: calc-13
+course: calculus
+title: Integration by parts
+minutes: 8
+prompt: |
+  Evaluate $\displaystyle\int_0^1 x e^{2x}\,dx$. Give the exact value.
+solution: |
+  With $u = x$, $dv = e^{2x}dx$, $v = \tfrac12 e^{2x}$:
+  $\displaystyle\left[\tfrac12 x e^{2x}\right]_0^1 - \tfrac12\int_0^1 e^{2x}dx
+  = \tfrac12 e^2 - \tfrac14\left(e^2 - 1\right) = \frac{e^2 + 1}{4}$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Chooses $u = x$ and $dv = e^{2x}dx$ (named or clearly used).
+    accept:
+      - Tries an antiderivative $(Ax + B)e^{2x}$ and finds $A$ and $B$.
+  - id: b
+    marks: 1
+    criterion: Integrates $e^{2x}$ to $\frac12 e^{2x}$ (the factor $\frac12$ is present).
+  - id: c
+    marks: 1
+    criterion: Applies $uv - \int v\,du$ with the minus sign.
+    accept:
+      - Solves for $A$ and $B$ correctly.
+  - id: d
+    marks: 1
+    criterion: Puts in both limits, including the lower one, which is not zero for the second term.
+  - id: e
+    marks: 1
+    criterion: The value is $(e^2 + 1)/4$ exactly. A decimal alone does not earn this.
+    final: true
+answer:
+  what: the value of the integral
+  values: ["(exp(2) + 1)/4"]

@@ -1,0 +1,37 @@
+id: calc-03
+course: calculus
+title: Limit of the form 0/0
+minutes: 8
+prompt: |
+  Evaluate $\displaystyle\lim_{x \to 0} \frac{1 - \cos 2x}{x \sin x}$. Justify each step.
+solution: |
+  The form is $0/0$. By L'Hôpital's rule the limit equals
+  $\displaystyle\lim_{x\to 0} \frac{2\sin 2x}{\sin x + x\cos x}$, again $0/0$, so it equals
+  $\displaystyle\lim_{x\to 0} \frac{4\cos 2x}{2\cos x - x\sin x} = \frac{4}{2} = 2$.
+
+  Or: $1 - \cos 2x = 2\sin^2 x$, so the quotient is $\dfrac{2\sin x}{x} \to 2$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Says that the limit has the form $0/0$, or rewrites it so that this is not needed.
+    accept:
+      - Starts with the identity $1 - \cos 2x = 2\sin^2 x$.
+      - Starts with Taylor series of cosine and sine.
+  - id: b
+    marks: 1
+    criterion: First simplification is right, $\frac{2\sin 2x}{\sin x + x\cos x}$ by L'Hôpital.
+    accept:
+      - Reduces the quotient to $2\sin x / x$ using the identity.
+      - Numerator $2x^2 + \dots$ and denominator $x^2 + \dots$ by Taylor series.
+  - id: c
+    marks: 1
+    criterion: Justifies the last limit, by a second correct use of L'Hôpital or by $\sin x / x \to 1$.
+    accept:
+      - Taylor series with the higher-order terms shown to vanish.
+  - id: d
+    marks: 1
+    criterion: The limit is 2.
+    final: true
+answer:
+  what: the value of the limit
+  values: ["2"]

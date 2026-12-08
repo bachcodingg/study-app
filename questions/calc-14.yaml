@@ -1,0 +1,29 @@
+id: calc-14
+course: calculus
+title: Area between two curves
+minutes: 8
+prompt: |
+  Find the area of the region between $y = x^2$ and $y = x + 2$.
+solution: |
+  $x^2 = x + 2$ gives $x = -1$ and $x = 2$. Between them the line is above the parabola.
+  $\displaystyle\int_{-1}^{2} (x + 2 - x^2)\,dx = \left[\tfrac{x^2}{2} + 2x - \tfrac{x^3}{3}\right]_{-1}^{2}
+  = \tfrac{10}{3} - \left(-\tfrac{7}{6}\right) = \tfrac{9}{2}$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Finds the intersections $x = -1$ and $x = 2$.
+  - id: b
+    marks: 1
+    criterion: Sets up the integral of line minus parabola between their intersections.
+    accept:
+      - Parabola minus line, if the sign is corrected at the end.
+  - id: c
+    marks: 1
+    criterion: Finds a correct antiderivative of their integrand.
+  - id: d
+    marks: 1
+    criterion: The area is $9/2$.
+    final: true
+answer:
+  what: the area
+  values: ["9/2"]

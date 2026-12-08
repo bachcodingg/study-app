@@ -1,0 +1,28 @@
+id: calc-01
+course: calculus
+title: Product and chain rule
+minutes: 7
+prompt: |
+  Let $f(x) = x^2 e^{3x}$. Find $f'(x)$ and all $x$ with $f'(x) = 0$.
+solution: |
+  $f'(x) = 2x e^{3x} + x^2 \cdot 3e^{3x} = x(2 + 3x)e^{3x}$.
+  Since $e^{3x} > 0$ for every $x$, $f'(x) = 0$ exactly when $x = 0$ or $x = -\tfrac{2}{3}$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Uses the product rule, so the derivative is a sum of two terms, one per factor.
+    accept:
+      - Logarithmic differentiation, $f'/f = 2/x + 3$, for $x \ne 0$.
+  - id: b
+    marks: 1
+    criterion: Differentiates $e^{3x}$ to $3e^{3x}$ (the factor 3 is present).
+  - id: c
+    marks: 1
+    criterion: Sets $f'(x) = 0$ and says or shows that $e^{3x}$ is never zero, or divides it out.
+  - id: d
+    marks: 2
+    criterion: Gives exactly the two solutions $x = 0$ and $x = -2/3$.
+    final: true
+answer:
+  what: the x-values where the derivative is zero
+  values: ["0", "-2/3"]

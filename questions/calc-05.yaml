@@ -1,0 +1,35 @@
+id: calc-05
+course: calculus
+title: Implicit differentiation
+minutes: 9
+prompt: |
+  The curve $x^2 + xy + y^2 = 7$ passes through $(1, 2)$. Find the equation of the tangent line
+  at that point.
+solution: |
+  Differentiate both sides in $x$: $2x + y + x y' + 2y y' = 0$.
+  So $y' = -\dfrac{2x + y}{x + 2y}$, and at $(1,2)$: $y' = -\tfrac{4}{5}$.
+  Tangent: $y = 2 - \tfrac{4}{5}(x - 1) = \tfrac{14}{5} - \tfrac{4}{5}x$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Differentiates $y^2$ to $2y\,y'$ (the chain rule is used).
+    accept:
+      - Uses $y' = -F_x / F_y$ with a correct $F_y$.
+  - id: b
+    marks: 1
+    criterion: Differentiates $xy$ to $y + x y'$ (the product rule is used).
+    accept:
+      - Uses $y' = -F_x / F_y$ with a correct $F_x$.
+  - id: c
+    marks: 1
+    criterion: Solves their equation for $y'$, in general or after putting in the point.
+  - id: d
+    marks: 1
+    criterion: Evaluates the slope at $(1, 2)$ from their expression (right value is $-4/5$).
+  - id: e
+    marks: 1
+    criterion: Final line is $y = 14/5 - 4x/5$ or an equivalent form.
+    final: true
+answer:
+  what: the right-hand side of the tangent line y = ...
+  values: ["14/5 - 4*x/5"]

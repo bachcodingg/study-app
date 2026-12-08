@@ -1,0 +1,29 @@
+id: calc-02
+course: calculus
+title: Tangent line with the quotient rule
+minutes: 8
+prompt: |
+  Find the equation of the tangent line to $f(x) = \dfrac{2x+1}{x^2+1}$ at $x = 1$.
+solution: |
+  $f(1) = \tfrac{3}{2}$.
+  $f'(x) = \dfrac{2(x^2+1) - (2x+1)\,2x}{(x^2+1)^2}$, so $f'(1) = \dfrac{4 - 6}{4} = -\tfrac{1}{2}$.
+  Tangent: $y = \tfrac{3}{2} - \tfrac{1}{2}(x - 1) = 2 - \tfrac{x}{2}$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Finds the point of tangency, $f(1) = 3/2$.
+  - id: b
+    marks: 2
+    criterion: Writes a correct derivative using the quotient rule, with the terms in the right order and the squared denominator.
+    accept:
+      - Product rule applied to $(2x+1)(x^2+1)^{-1}$.
+  - id: c
+    marks: 1
+    criterion: Evaluates the slope at $x = 1$ from their derivative (right value is $-1/2$).
+  - id: d
+    marks: 1
+    criterion: Final line is $y = 2 - x/2$ or an equivalent form.
+    final: true
+answer:
+  what: the right-hand side of the tangent line y = ...
+  values: ["2 - x/2"]

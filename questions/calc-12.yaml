@@ -1,0 +1,34 @@
+id: calc-12
+course: calculus
+title: Integration by substitution
+minutes: 7
+prompt: |
+  Evaluate $\displaystyle\int_0^2 \frac{x}{\sqrt{2x^2 + 1}}\,dx$.
+solution: |
+  Let $u = 2x^2 + 1$, $du = 4x\,dx$. When $x = 0$, $u = 1$; when $x = 2$, $u = 9$.
+  $\displaystyle\frac{1}{4}\int_1^9 u^{-1/2}\,du = \frac{1}{4}\left[2\sqrt{u}\right]_1^9
+  = \frac{1}{2}(3 - 1) = 1$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Chooses a substitution that works, such as $u = 2x^2 + 1$.
+    accept:
+      - Recognises the antiderivative directly as a multiple of $\sqrt{2x^2+1}$.
+  - id: b
+    marks: 1
+    criterion: Replaces $x\,dx$ with the right constant factor ($\frac14 du$ for $u = 2x^2+1$).
+    accept:
+      - Checks the antiderivative by differentiating it.
+  - id: c
+    marks: 1
+    criterion: Integrates their integrand in $u$ correctly.
+  - id: d
+    marks: 1
+    criterion: Uses limits that fit the variable, 1 and 9 for $u$, or goes back to $x$ and uses 0 and 2.
+  - id: e
+    marks: 1
+    criterion: The value is 1.
+    final: true
+answer:
+  what: the value of the integral
+  values: ["1"]

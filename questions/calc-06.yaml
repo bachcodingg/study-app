@@ -1,0 +1,35 @@
+id: calc-06
+course: calculus
+title: Optimisation of a box
+minutes: 12
+prompt: |
+  A box with a square base and **no lid** must hold 32 cubic decimetres. Find the side of the base
+  and the height that use the least material. Explain why it is a minimum.
+solution: |
+  Side $x$, height $h$: $x^2 h = 32$, so $h = 32/x^2$.
+  Area $S = x^2 + 4xh = x^2 + \dfrac{128}{x}$ for $x > 0$.
+  $S'(x) = 2x - \dfrac{128}{x^2} = 0$ gives $x^3 = 64$, $x = 4$, and $h = 2$.
+  $S''(x) = 2 + \dfrac{256}{x^3} > 0$ for $x > 0$, so it is the minimum.
+steps:
+  - id: a
+    marks: 1
+    criterion: Writes the volume condition $x^2 h = 32$.
+  - id: b
+    marks: 1
+    criterion: Writes the area with one base and four sides, $S = x^2 + 4xh$.
+  - id: c
+    marks: 1
+    criterion: Reduces their area to one variable, differentiates it correctly and sets the derivative to zero.
+    accept:
+      - Lagrange multipliers with the correct equations.
+      - AM-GM inequality applied correctly to $x^2 + 64/x + 64/x$.
+  - id: d
+    marks: 1
+    criterion: Justifies the minimum, by the second derivative, a sign change of $S'$, or an equivalent argument.
+  - id: e
+    marks: 2
+    criterion: The base side is 4 dm and the height is 2 dm.
+    final: true
+answer:
+  what: the side of the base and the height, in dm
+  values: ["4", "2"]
