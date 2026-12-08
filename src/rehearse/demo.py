@@ -51,10 +51,8 @@ def simulate(
 
     (folder / "photos").mkdir(parents=True, exist_ok=True)
     for planned in plan:
-        photo = Image.new("RGB", (1000, 1400), "white")
-        draw = ImageDraw.Draw(photo)
-        for y in range(100, 1300, 60):
-            draw.text((80, y), f"{planned.answer_id} invented page " * 4, fill="black")
+        photo = Image.new("RGB", (350, 500), "white")
+        ImageDraw.Draw(photo).text((40, 40), f"{planned.answer_id}: invented", fill="black")
         photo.save(folder / "photos" / f"{planned.answer_id}.jpg")
     prepare(folder, [p.answer_id for p in plan])
 
