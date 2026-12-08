@@ -10,7 +10,7 @@ solution: |
 steps:
   - id: a
     marks: 1
-    criterion: Uses the product rule, so the derivative is a sum of two terms, one per factor.
+    criterion: 
     accept:
       - Logarithmic differentiation, $f'/f = 2/x + 3$, for $x \ne 0$.
   - id: b
