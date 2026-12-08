@@ -18,7 +18,7 @@ steps:
     criterion: Solves their $f'(x) = 0$ correctly (right values are 1 and 3).
   - id: c
     marks: 1
-    criterion: 
+    criterion: Classifies both of their points with a reason, by the sign of $f''$ or the sign change of $f'$.
   - id: d
     marks: 1
     criterion: Gives the function values at their extrema (right values are 5 and 1).
