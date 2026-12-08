@@ -10,12 +10,7 @@ on: can a model mark handwritten maths closely enough to a human? There are **no
 
 ## How marking works
 
-1. A model gets the photo, the question and a marking scheme of small steps.
-2. For each step it answers **yes**, **no** or **unreadable** and quotes the deciding line. It never
-   gives a number.
-3. Code adds up the marks.
-4. Code also checks the final answer on its own. If that contradicts the model, the student is asked
-   to check.
+
 
 Human markers follow exactly the same rules, on a page that hides who wrote each answer.
 
