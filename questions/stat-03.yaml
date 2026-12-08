@@ -1,0 +1,27 @@
+id: stat-03
+course: statistics
+title: Poisson probability
+minutes: 6
+prompt: |
+  A help desk gets 3 calls per hour on average, following a Poisson process. What is the
+  probability of at most 2 calls in two hours?
+solution: |
+  In two hours $\lambda = 6$. $P(X \le 2) = e^{-6}\left(1 + 6 + \tfrac{36}{2}\right) = 25e^{-6}
+  \approx 0.062$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Uses a Poisson distribution.
+  - id: b
+    marks: 1
+    criterion: Uses $\lambda = 6$ for two hours.
+  - id: c
+    marks: 1
+    criterion: Adds the probabilities of 0, 1 and 2 calls, each written correctly for their $\lambda$.
+  - id: d
+    marks: 1
+    criterion: The probability is about 0.062.
+    final: true
+answer:
+  what: the probability, as a decimal
+  values: ["25*exp(-6)"]

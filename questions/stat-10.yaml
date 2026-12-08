@@ -1,0 +1,34 @@
+id: stat-10
+course: statistics
+title: Maximum likelihood
+minutes: 10
+prompt: |
+  Waiting times are exponential with density $f(x) = \lambda e^{-\lambda x}$, $x > 0$. Derive the
+  maximum likelihood estimator of $\lambda$ from a sample $x_1, \dots, x_n$. Then calculate it for
+  the sample $2, 3, 7$.
+solution: |
+  $L(\lambda) = \lambda^n e^{-\lambda \sum x_i}$, so $\ell(\lambda) = n\ln\lambda - \lambda\sum x_i$.
+  $\ell'(\lambda) = \frac{n}{\lambda} - \sum x_i = 0$ gives $\hat\lambda = n / \sum x_i$.
+  $\ell''(\lambda) = -n/\lambda^2 < 0$, so it is a maximum. For the sample, $\hat\lambda = 3/12 = 0.25$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Writes the likelihood as the product of the densities, $\lambda^n e^{-\lambda \sum x_i}$.
+    accept:
+      - Starts from the log-likelihood as a sum of log densities.
+  - id: b
+    marks: 1
+    criterion: Takes the logarithm correctly, or differentiates the likelihood itself correctly.
+  - id: c
+    marks: 1
+    criterion: Sets the derivative to zero and solves for $\lambda$, giving $n / \sum x_i$ (one over the mean).
+  - id: d
+    marks: 1
+    criterion: Checks that it is a maximum, by the second derivative or an equivalent argument.
+  - id: e
+    marks: 1
+    criterion: The estimate for the sample is 0.25.
+    final: true
+answer:
+  what: the estimate for the sample
+  values: ["0.25"]

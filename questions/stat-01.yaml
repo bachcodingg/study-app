@@ -1,0 +1,33 @@
+id: stat-01
+course: statistics
+title: Bayes' theorem
+minutes: 8
+prompt: |
+  A disease affects 2% of people. A test is positive for 95% of people who have it and negative
+  for 90% of people who do not. A random person tests positive. What is the probability that they
+  have the disease?
+solution: |
+  $P(D) = 0.02$, $P(+ \mid D) = 0.95$, $P(+ \mid \bar D) = 1 - 0.90 = 0.10$.
+  $P(+) = 0.95 \cdot 0.02 + 0.10 \cdot 0.98 = 0.019 + 0.098 = 0.117$.
+  $P(D \mid +) = 0.019 / 0.117 \approx 0.162$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Uses a false positive probability of 0.10, obtained from the 90%.
+  - id: b
+    marks: 1
+    criterion: Writes Bayes' theorem for $P(D \mid +)$, in symbols or with numbers, the right way round.
+    accept:
+      - A tree or a table of counts, for example per 10 000 people.
+  - id: c
+    marks: 1
+    criterion: Calculates the total probability of a positive test with their values (right value is 0.117).
+    accept:
+      - 1170 positives per 10 000 people, or the same in another count.
+  - id: d
+    marks: 1
+    criterion: The probability is about 0.162 (16.2%).
+    final: true
+answer:
+  what: the probability, as a decimal
+  values: ["19/117"]

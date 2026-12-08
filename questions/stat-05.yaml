@@ -1,0 +1,34 @@
+id: stat-05
+course: statistics
+title: Normal distribution
+minutes: 8
+prompt: |
+  Packets weigh 500 g on average with standard deviation 4 g, normally distributed.
+  (a) What is the probability that a packet weighs less than 494 g?
+  (b) Which weight do only 5% of the packets exceed?
+
+  *Table:* $\Phi(1.5) = 0.9332$, $\Phi(1.645) = 0.95$, $\Phi(1.96) = 0.975$.
+solution: |
+  (a) $z = (494 - 500)/4 = -1.5$, and $P(Z < -1.5) = 1 - 0.9332 = 0.0668$.
+  (b) $z = 1.645$, so the weight is $500 + 1.645 \cdot 4 = 506.58$ g.
+steps:
+  - id: a
+    marks: 1
+    criterion: Standardises 494 to $z = -1.5$.
+  - id: b
+    marks: 1
+    criterion: Turns their $z$ into a lower-tail probability by symmetry (right value is 0.0668).
+  - id: c
+    marks: 1
+    criterion: Chooses $z = 1.645$ for part (b).
+  - id: d
+    marks: 1
+    criterion: Turns their $z$ back into a weight with $\mu + z\sigma$.
+  - id: e
+    marks: 1
+    criterion: Both results are right, about 0.0668 and about 506.6 g.
+    final: true
+answer:
+  what: the probability as a decimal, and the weight in grams
+  values: ["0.0668", "506.58"]
+  tolerance: 0.005

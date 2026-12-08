@@ -1,0 +1,32 @@
+id: stat-02
+course: statistics
+title: Binomial probability
+minutes: 7
+prompt: |
+  A quiz has 8 questions with 4 options each, one of them correct. A student guesses every answer.
+  What is the probability of at least 2 correct answers?
+solution: |
+  $X \sim \mathrm{Bin}(8, 0.25)$. $P(X \ge 2) = 1 - P(X = 0) - P(X = 1)$.
+  $P(X=0) = 0.75^8 \approx 0.1001$ and $P(X=1) = 8 \cdot 0.25 \cdot 0.75^7 \approx 0.2670$.
+  $P(X \ge 2) \approx 0.633$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Uses a binomial model with $n = 8$ and $p = 1/4$.
+  - id: b
+    marks: 1
+    criterion: Uses the complement, 1 minus the probabilities of 0 and 1.
+    accept:
+      - Adds the probabilities of 2 to 8.
+  - id: c
+    marks: 1
+    criterion: Writes the probability of exactly one correct with the factor 8.
+    accept:
+      - Right binomial coefficients in the sum from 2 to 8.
+  - id: d
+    marks: 1
+    criterion: The probability is about 0.633.
+    final: true
+answer:
+  what: the probability, as a decimal
+  values: ["0.632919"]

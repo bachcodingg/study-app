@@ -1,0 +1,39 @@
+id: stat-04
+course: statistics
+title: Density, mean and variance
+minutes: 12
+prompt: |
+  A random variable has density $f(x) = c\,x(2 - x)$ for $0 \le x \le 2$ and 0 elsewhere. Find $c$,
+  the mean and the variance.
+solution: |
+  $\int_0^2 x(2-x)\,dx = 4 - \tfrac83 = \tfrac43$, so $c = \tfrac34$.
+  $E[X] = \tfrac34\int_0^2 (2x^2 - x^3)\,dx = \tfrac34\left(\tfrac{16}{3} - 4\right) = 1$.
+  $E[X^2] = \tfrac34\int_0^2 (2x^3 - x^4)\,dx = \tfrac34\left(8 - \tfrac{32}{5}\right) = \tfrac65$.
+  $\mathrm{Var}(X) = \tfrac65 - 1 = \tfrac15$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Sets the integral of the density equal to 1.
+  - id: b
+    marks: 1
+    criterion: Finds $c = 3/4$.
+  - id: c
+    marks: 1
+    criterion: Finds the mean as the integral of $x f(x)$ with their $c$ (right value is 1).
+    accept:
+      - Argues by symmetry about $x = 1$.
+  - id: d
+    marks: 1
+    criterion: Calculates $E[X^2]$ as the integral of $x^2 f(x)$ with their $c$ (right value is $6/5$).
+    accept:
+      - Integrates $(x - \mu)^2 f(x)$ directly.
+  - id: e
+    marks: 1
+    criterion: Uses $\mathrm{Var}(X) = E[X^2] - (E[X])^2$ or the direct definition.
+  - id: f
+    marks: 1
+    criterion: All three results are right, $c = 3/4$, mean 1 and variance $1/5$.
+    final: true
+answer:
+  what: c, the mean and the variance
+  values: ["3/4", "1", "1/5"]

@@ -1,0 +1,34 @@
+id: stat-09
+course: statistics
+title: Least squares line
+minutes: 10
+prompt: |
+  For the points $(1,2), (2,3), (3,5), (4,4), (5,6)$, find the least squares line $y = b_0 + b_1 x$
+  by hand and predict $y$ at $x = 6$.
+solution: |
+  $\bar x = 3$, $\bar y = 4$. $S_{xy} = 4 + 1 + 0 + 0 + 4 = 9$ and $S_{xx} = 10$.
+  $b_1 = 0.9$, $b_0 = 4 - 0.9 \cdot 3 = 1.3$. At $x = 6$: $1.3 + 5.4 = 6.7$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Finds the means 3 and 4.
+    accept:
+      - Finds the sums needed for the normal equations, $\sum x = 15$ and $\sum y = 20$.
+  - id: b
+    marks: 1
+    criterion: Uses the right formula for the slope, $S_{xy}/S_{xx}$ or an equivalent.
+  - id: c
+    marks: 1
+    criterion: Calculates the intercept as $\bar y - b_1 \bar x$ with their slope.
+    accept:
+      - Solves the normal equations.
+  - id: d
+    marks: 1
+    criterion: Predicts by putting $x = 6$ into their line.
+  - id: e
+    marks: 2
+    criterion: The slope is 0.9, the intercept 1.3 and the prediction 6.7.
+    final: true
+answer:
+  what: the slope, the intercept and the prediction at x = 6
+  values: ["0.9", "1.3", "6.7"]

@@ -1,0 +1,34 @@
+id: stat-06
+course: statistics
+title: Confidence interval for a mean
+minutes: 8
+prompt: |
+  A sample of 16 values from a normal population has mean 52.3 and sample standard deviation 4.8.
+  Find a 95% confidence interval for the population mean.
+
+  *Table:* $t_{0.975}$ is 2.131 for 15 degrees of freedom and 2.120 for 16; $z_{0.975} = 1.960$.
+solution: |
+  $\sigma$ is unknown, so use $t$ with 15 degrees of freedom, $2.131$.
+  Standard error $4.8/\sqrt{16} = 1.2$. Margin $2.131 \cdot 1.2 = 2.557$.
+  Interval: $[49.74,\ 54.86]$.
+steps:
+  - id: a
+    marks: 1
+    criterion: Uses the $t$ distribution rather than $z$.
+  - id: b
+    marks: 1
+    criterion: Uses 15 degrees of freedom, so 2.131.
+  - id: c
+    marks: 1
+    criterion: Calculates the standard error $4.8/\sqrt{16} = 1.2$.
+  - id: d
+    marks: 1
+    criterion: Builds the interval as mean plus and minus critical value times standard error, with their values.
+  - id: e
+    marks: 1
+    criterion: The interval is about 49.74 to 54.86.
+    final: true
+answer:
+  what: the lower and the upper end of the interval
+  values: ["49.743", "54.857"]
+  tolerance: 0.001

@@ -2,6 +2,7 @@
 
 import pytest
 import sympy as sp
+from sympy import stats
 
 from rehearse.answers import matches
 from rehearse.questions import load_questions
@@ -55,6 +56,64 @@ def critical_point():
     return [solution[x], solution[y]]
 
 
+def density():
+    shape = x * (2 - x)
+    c = 1 / sp.integrate(shape, (x, 0, 2))
+    mean = sp.integrate(x * c * shape, (x, 0, 2))
+    return [c, mean, sp.integrate((x - mean) ** 2 * c * shape, (x, 0, 2))]
+
+
+def normal_packets():
+    weight = stats.Normal("W", 500, 4)
+    lower_tail = stats.cdf(weight)(494).evalf()
+    return [lower_tail, sp.nsolve(stats.cdf(weight)(x) - 0.95, x, 505)]
+
+
+def t_interval():
+    t_15 = student_t_quantile(15, 0.975)
+    return [52.3 - t_15 * 1.2, 52.3 + t_15 * 1.2]
+
+
+def student_t_quantile(df, probability):
+    density = sp.gamma(sp.Rational(df + 1, 2)) / (
+        sp.sqrt(df * sp.pi) * sp.gamma(sp.Rational(df, 2))
+    )
+
+    def tail(q):
+        return float(sp.Integral(density * (1 + x**2 / df) ** (-sp.Rational(df + 1, 2)), (x, 0, q)))
+
+    low, high = 0.0, 10.0
+    for _ in range(30):
+        middle = (low + high) / 2
+        low, high = (middle, high) if tail(middle) < probability - 0.5 else (low, middle)
+    return low
+
+
+def chi_squared():
+    observed = sp.Matrix([[45, 15], [25, 15]])
+    total = sum(observed)
+    return sum(
+        (observed[i, j] - sum(observed[i, :]) * sum(observed[:, j]) / total) ** 2
+        / (sum(observed[i, :]) * sum(observed[:, j]) / total)
+        for i in range(2)
+        for j in range(2)
+    )
+
+
+def least_squares():
+    b0, b1 = sp.symbols("b0 b1")
+    points = [(1, 2), (2, 3), (3, 5), (4, 4), (5, 6)]
+    error = sum((b0 + b1 * px - py) ** 2 for px, py in points)
+    line = sp.solve([sp.diff(error, b0), sp.diff(error, b1)], [b0, b1])
+    return [line[b1], line[b0], line[b0] + 6 * line[b1]]
+
+
+def maximum_likelihood():
+    rate = sp.Symbol("rate", positive=True)
+    log_likelihood = sum(sp.log(rate) - rate * value for value in (2, 3, 7))
+    return sp.solve(sp.diff(log_likelihood, rate), rate)
+
+
 EXPECTED = {
     "calc-01": lambda: sp.solveset(sp.diff(x**2 * sp.exp(3 * x), x), x, sp.S.Reals),
     "calc-02": lambda: tangent((2 * x + 1) / (x**2 + 1), 1),
@@ -70,6 +129,16 @@ EXPECTED = {
     "calc-13": lambda: sp.integrate(x * sp.exp(2 * x), (x, 0, 1)),
     "calc-14": area_between,
     "calc-15": critical_point,
+    "stat-01": lambda: sp.Rational(2 * 95, 2 * 95 + 98 * 10),
+    "stat-02": lambda: stats.P(stats.Binomial("X", 8, sp.Rational(1, 4)) >= 2),
+    "stat-03": lambda: sum(sp.exp(-6) * 6**k / sp.factorial(k) for k in range(3)),
+    "stat-04": density,
+    "stat-05": normal_packets,
+    "stat-06": t_interval,
+    "stat-07": lambda: (sp.Rational(192, 10) - 20) / (2 / sp.sqrt(25)),
+    "stat-08": chi_squared,
+    "stat-09": least_squares,
+    "stat-10": maximum_likelihood,
 }
 
 

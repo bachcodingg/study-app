@@ -1,0 +1,40 @@
+id: stat-07
+course: statistics
+title: One-sided t test
+minutes: 10
+prompt: |
+  A maker claims that its batteries last 20 hours on average. A sample of 25 batteries has mean
+  19.2 hours and sample standard deviation 2.0 hours. Test at the 5% level whether the true mean is
+  lower than claimed. Assume normality.
+
+  *Table:* $t_{0.95}$ is 1.711 for 24 degrees of freedom and 1.708 for 25.
+solution: |
+  $H_0: \mu = 20$, $H_1: \mu < 20$.
+  $t = \dfrac{19.2 - 20}{2.0/\sqrt{25}} = \dfrac{-0.8}{0.4} = -2.0$.
+  Reject if $t < -1.711$ (24 degrees of freedom). Since $-2.0 < -1.711$, reject $H_0$: the data
+  support that the mean life is below 20 hours.
+steps:
+  - id: a
+    marks: 1
+    criterion: States both hypotheses, with a one-sided alternative $\mu < 20$.
+  - id: b
+    marks: 1
+    criterion: Uses the standard error $2.0/\sqrt{25} = 0.4$.
+  - id: c
+    marks: 1
+    criterion: Finds the critical value $-1.711$ with 24 degrees of freedom.
+    accept:
+      - A p-value of about 0.028.
+  - id: d
+    marks: 1
+    criterion: Compares their statistic with their critical value and decides about $H_0$ consistently.
+  - id: e
+    marks: 1
+    criterion: States the conclusion in words about the batteries, consistent with their decision.
+  - id: f
+    marks: 1
+    criterion: The test statistic is $t = -2.0$.
+    final: true
+answer:
+  what: the value of the test statistic, with its sign
+  values: ["-2"]
