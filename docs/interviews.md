@@ -1,7 +1,6 @@
 # Interviews and lecturer emails
 
-Half of Gate 1 is about students, not marking: **at least 5 of 8 must already use mocks or past
-papers.** If they do not, an app that marks past papers solves nobody's problem.
+
 
 ## Eight conversations of 15 minutes
 
