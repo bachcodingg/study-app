@@ -1,0 +1,39 @@
+# Render Blueprint: render.com -> New -> Blueprint -> this repository.
+# One web service (Docker) and one PostgreSQL database, both in Frankfurt.
+# Paid plans on purpose: a free database is deleted after 30 days, and a free service
+# sleeps, so the first sign-in of the day would wait about a minute. Check current
+# prices on render.com/pricing before applying.
+databases:
+  - name: rehearse-db
+    databaseName: rehearse
+    user: rehearse
+    plan: basic-256mb
+    region: frankfurt
+
+services:
+  - type: web
+    name: rehearse
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rehearse-db
+          property: connectionString
+      - key: REHEARSE_SECRET_KEY
+        generateValue: true
+      # Asked for when the blueprint is applied. See docs/deploy.md.
+      - key: REHEARSE_PUBLIC_URL
+        sync: false
+      - key: REHEARSE_SMTP_HOST
+        sync: false
+      - key: REHEARSE_SMTP_USER
+        sync: false
+      - key: REHEARSE_SMTP_PASSWORD
+        sync: false
+      - key: REHEARSE_MAIL_FROM
+        sync: false

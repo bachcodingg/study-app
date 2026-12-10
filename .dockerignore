@@ -1,0 +1,16 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.db
+frontend/dist
+frontend/dev-dist
+.git
+data
+demo
+*.docx
+*.txt
+BLUEPRINT.md
+.env
+.env.*
