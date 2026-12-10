@@ -1,6 +1,7 @@
 id: stat-02
 course: statistics
 title: Binomial probability
+skill: binomial
 minutes: 7
 prompt: |
   A quiz has 8 questions with 4 options each, one of them correct. A student guesses every answer.

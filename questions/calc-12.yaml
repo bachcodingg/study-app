@@ -1,6 +1,7 @@
 id: calc-12
 course: calculus
 title: Integration by substitution
+skill: substitution
 minutes: 7
 prompt: |
   Evaluate $\displaystyle\int_0^2 \frac{x}{\sqrt{2x^2 + 1}}\,dx$.

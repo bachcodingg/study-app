@@ -1,6 +1,7 @@
 id: calc-05
 course: calculus
 title: Implicit differentiation
+skill: implicit-differentiation
 minutes: 9
 prompt: |
   The curve $x^2 + xy + y^2 = 7$ passes through $(1, 2)$. Find the equation of the tangent line
@@ -18,6 +19,7 @@ steps:
   - id: b
     marks: 1
     criterion: Differentiates $xy$ to $y + x y'$ (the product rule is used).
+    skill: differentiation-rules
     accept:
       - Uses $y' = -F_x / F_y$ with a correct $F_x$.
   - id: c

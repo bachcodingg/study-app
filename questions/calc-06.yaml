@@ -1,6 +1,7 @@
 id: calc-06
 course: calculus
 title: Optimisation of a box
+skill: optimisation
 minutes: 12
 prompt: |
   A box with a square base and **no lid** must hold 32 cubic decimetres. Find the side of the base
@@ -26,6 +27,7 @@ steps:
   - id: d
     marks: 1
     criterion: Justifies the minimum, by the second derivative, a sign change of $S'$, or an equivalent argument.
+    skill: curve-sketching
   - id: e
     marks: 2
     criterion: The base side is 4 dm and the height is 2 dm.

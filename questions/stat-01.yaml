@@ -1,6 +1,7 @@
 id: stat-01
 course: statistics
 title: Bayes' theorem
+skill: conditional-probability
 minutes: 8
 prompt: |
   A disease affects 2% of people. A test is positive for 95% of people who have it and negative

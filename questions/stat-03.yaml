@@ -1,6 +1,7 @@
 id: stat-03
 course: statistics
 title: Poisson probability
+skill: poisson
 minutes: 6
 prompt: |
   A help desk gets 3 calls per hour on average, following a Poisson process. What is the

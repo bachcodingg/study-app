@@ -1,6 +1,7 @@
 id: calc-13
 course: calculus
 title: Integration by parts
+skill: integration-by-parts
 minutes: 8
 prompt: |
   Evaluate $\displaystyle\int_0^1 x e^{2x}\,dx$. Give the exact value.

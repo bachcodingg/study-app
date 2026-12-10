@@ -1,6 +1,7 @@
 id: calc-04
 course: calculus
 title: Limit at infinity with a root
+skill: limits
 minutes: 7
 prompt: |
   Evaluate $\displaystyle\lim_{x \to \infty} \left(\sqrt{x^2 + 6x} - x\right)$.

@@ -1,6 +1,7 @@
 id: calc-03
 course: calculus
 title: Limit of the form 0/0
+skill: limits
 minutes: 8
 prompt: |
   Evaluate $\displaystyle\lim_{x \to 0} \frac{1 - \cos 2x}{x \sin x}$. Justify each step.

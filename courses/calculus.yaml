@@ -1,0 +1,47 @@
+code: calculus
+name: Calculus
+description: Limits, derivatives and integrals in one variable, and a first step into two.
+# Every marking step shows one skill: the question's `skill`, unless the step names another.
+skills:
+  - id: limits
+    name: Limits
+    description: Limits of the form 0/0 and at infinity, by L'Hôpital, conjugates or standard limits.
+  - id: derivative-definition
+    name: The derivative from its definition
+    description: The limit of the difference quotient, worked out without the rules.
+  - id: differentiation-rules
+    name: Product, quotient and chain rule
+    description: Differentiating products, quotients and compositions correctly.
+  - id: tangent-lines
+    name: Tangent lines
+    description: The point, the slope from the derivative, and the line through them.
+  - id: implicit-differentiation
+    name: Implicit differentiation
+    description: Differentiating an equation in x and y, and solving for y'.
+  - id: related-rates
+    name: Related rates
+    description: Linking quantities that change in time, and differentiating the link.
+  - id: curve-sketching
+    name: Extrema and inflection points
+    description: Critical points, classifying them, and where the curvature changes.
+  - id: optimisation
+    name: Optimisation
+    description: Turning a word problem into a function of one variable and finding its best value.
+  - id: mean-value-theorem
+    name: Mean value theorem
+    description: Checking the conditions and using the theorem in a proof.
+  - id: taylor
+    name: Taylor polynomials
+    description: Building a Taylor polynomial and bounding its error.
+  - id: substitution
+    name: Integration by substitution
+    description: Choosing a substitution, changing dx, and changing the limits.
+  - id: integration-by-parts
+    name: Integration by parts
+    description: Choosing u and dv, and keeping track of the sign and the limits.
+  - id: area
+    name: Areas by integration
+    description: Areas between curves, from the intersections to the value.
+  - id: two-variables
+    name: Extrema in two variables
+    description: Partial derivatives, critical points and the second derivative test.

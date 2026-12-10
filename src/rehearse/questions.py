@@ -27,6 +27,7 @@ class Step(Strict):
     criterion: Text
     accept: list[Text] = []  # other ways to earn the step
     final: bool = False  # needs the right value, so errors are not carried forward
+    skill: str | None = None  # for the web app; the marking test ignores it
 
 
 class Answer(Strict):
@@ -41,6 +42,7 @@ class Question(Strict):
     id: str = Field(pattern=r"^[a-z]+-\d\d$")
     course: Literal["calculus", "statistics"]
     title: Text
+    skill: str | None = None  # for the web app; the marking test ignores it
     minutes: int = Field(ge=2, le=40)
     prompt: Text
     solution: Text

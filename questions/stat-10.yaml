@@ -1,6 +1,7 @@
 id: stat-10
 course: statistics
 title: Maximum likelihood
+skill: maximum-likelihood
 minutes: 10
 prompt: |
   Waiting times are exponential with density $f(x) = \lambda e^{-\lambda x}$, $x > 0$. Derive the

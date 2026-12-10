@@ -1,6 +1,7 @@
 id: calc-11
 course: calculus
 title: Taylor polynomial and error bound
+skill: taylor
 minutes: 12
 prompt: |
   Let $f(x) = \ln(1 + x)$. Find the Taylor polynomial of degree 2 about $x = 0$, use it to

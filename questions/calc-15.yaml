@@ -1,6 +1,7 @@
 id: calc-15
 course: calculus
 title: Critical point in two variables
+skill: two-variables
 minutes: 9
 prompt: |
   Find and classify every critical point of $f(x, y) = x^2 + xy + y^2 - 3x$.

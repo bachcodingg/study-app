@@ -1,6 +1,7 @@
 id: stat-08
 course: statistics
 title: Chi-squared test of independence
+skill: chi-squared
 minutes: 12
 prompt: |
   Of 60 students who attended the exercises, 45 passed. Of 40 who did not, 25 passed. Test at the
@@ -16,6 +17,7 @@ steps:
   - id: a
     marks: 1
     criterion: States that the null hypothesis is independence (or no difference between the groups).
+    skill: test-logic
   - id: b
     marks: 1
     criterion: Finds the expected counts 42, 18, 28 and 12.
@@ -34,6 +36,7 @@ steps:
   - id: e
     marks: 1
     criterion: Decides consistently with their own statistic and critical value.
+    skill: test-logic
   - id: f
     marks: 1
     criterion: The statistic is about 1.79, or about 1.34 for the z test.

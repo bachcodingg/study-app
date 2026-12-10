@@ -1,6 +1,7 @@
 id: calc-02
 course: calculus
 title: Tangent line with the quotient rule
+skill: tangent-lines
 minutes: 8
 prompt: |
   Find the equation of the tangent line to $f(x) = \dfrac{2x+1}{x^2+1}$ at $x = 1$.
@@ -15,6 +16,7 @@ steps:
   - id: b
     marks: 2
     criterion: Writes a correct derivative using the quotient rule, with the terms in the right order and the squared denominator.
+    skill: differentiation-rules
     accept:
       - Product rule applied to $(2x+1)(x^2+1)^{-1}$.
   - id: c

@@ -1,6 +1,7 @@
 id: stat-06
 course: statistics
 title: Confidence interval for a mean
+skill: confidence-intervals
 minutes: 8
 prompt: |
   A sample of 16 values from a normal population has mean 52.3 and sample standard deviation 4.8.

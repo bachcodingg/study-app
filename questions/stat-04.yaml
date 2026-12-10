@@ -1,6 +1,7 @@
 id: stat-04
 course: statistics
 title: Density, mean and variance
+skill: densities
 minutes: 12
 prompt: |
   A random variable has density $f(x) = c\,x(2 - x)$ for $0 \le x \le 2$ and 0 elsewhere. Find $c$,

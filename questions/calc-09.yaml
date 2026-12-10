@@ -1,6 +1,7 @@
 id: calc-09
 course: calculus
 title: Proof with the mean value theorem
+skill: mean-value-theorem
 minutes: 10
 prompt: |
   Use the mean value theorem to prove that $|\sin a - \sin b| \le |a - b|$ for all real $a$, $b$.

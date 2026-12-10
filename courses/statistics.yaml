@@ -1,0 +1,38 @@
+code: statistics
+name: Statistics
+description: Probability, distributions, estimation and tests.
+# Every marking step shows one skill: the question's `skill`, unless the step names another.
+skills:
+  - id: conditional-probability
+    name: Conditional probability and Bayes
+    description: Total probability and Bayes' theorem, the right way round.
+  - id: binomial
+    name: Binomial distribution
+    description: Recognising a binomial model and calculating with it, often by the complement.
+  - id: poisson
+    name: Poisson distribution
+    description: Recognising a Poisson model and scaling its rate to the interval asked about.
+  - id: densities
+    name: Densities, mean and variance
+    description: Normalising a density and finding its mean and variance by integration.
+  - id: normal
+    name: Normal distribution
+    description: Standardising, reading probabilities, and going back from a quantile.
+  - id: confidence-intervals
+    name: Confidence intervals
+    description: Choosing t or z, the degrees of freedom, and the standard error.
+  - id: test-logic
+    name: Hypotheses and decisions
+    description: Stating hypotheses, comparing with the critical value, and concluding in words.
+  - id: t-test
+    name: t tests
+    description: The statistic, the critical value and the degrees of freedom of a t test.
+  - id: chi-squared
+    name: Chi-squared tests
+    description: Expected counts, the statistic and its degrees of freedom.
+  - id: regression
+    name: Least squares regression
+    description: Slope, intercept and predictions from a fitted line.
+  - id: maximum-likelihood
+    name: Maximum likelihood
+    description: Writing the likelihood, maximising its logarithm, and checking the maximum.

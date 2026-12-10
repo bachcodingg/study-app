@@ -1,6 +1,7 @@
 id: stat-07
 course: statistics
 title: One-sided t test
+skill: t-test
 minutes: 10
 prompt: |
   A maker claims that its batteries last 20 hours on average. A sample of 25 batteries has mean
@@ -17,6 +18,7 @@ steps:
   - id: a
     marks: 1
     criterion: States both hypotheses, with a one-sided alternative $\mu < 20$.
+    skill: test-logic
   - id: b
     marks: 1
     criterion: Uses the standard error $2.0/\sqrt{25} = 0.4$.
@@ -28,9 +30,11 @@ steps:
   - id: d
     marks: 1
     criterion: Compares their statistic with their critical value and decides about $H_0$ consistently.
+    skill: test-logic
   - id: e
     marks: 1
     criterion: States the conclusion in words about the batteries, consistent with their decision.
+    skill: test-logic
   - id: f
     marks: 1
     criterion: The test statistic is $t = -2.0$.

@@ -1,6 +1,7 @@
 id: calc-07
 course: calculus
 title: Related rates of a ladder
+skill: related-rates
 minutes: 9
 prompt: |
   A 5 m ladder leans against a vertical wall. Its foot slides away from the wall at 0.6 m/s. How

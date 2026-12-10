@@ -1,6 +1,7 @@
 id: calc-14
 course: calculus
 title: Area between two curves
+skill: area
 minutes: 8
 prompt: |
   Find the area of the region between $y = x^2$ and $y = x + 2$.

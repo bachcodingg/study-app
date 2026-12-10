@@ -1,6 +1,7 @@
 id: calc-08
 course: calculus
 title: Extrema and inflection point
+skill: curve-sketching
 minutes: 12
 prompt: |
   Let $f(x) = x^3 - 6x^2 + 9x + 1$. Find and classify the local extrema, and find the inflection

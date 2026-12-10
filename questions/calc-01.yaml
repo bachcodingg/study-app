@@ -1,6 +1,7 @@
 id: calc-01
 course: calculus
 title: Product and chain rule
+skill: differentiation-rules
 minutes: 7
 prompt: |
   Let $f(x) = x^2 e^{3x}$. Find $f'(x)$ and all $x$ with $f'(x) = 0$.

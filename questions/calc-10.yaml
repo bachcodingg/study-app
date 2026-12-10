@@ -1,6 +1,7 @@
 id: calc-10
 course: calculus
 title: Derivative from the definition
+skill: derivative-definition
 minutes: 7
 prompt: |
   Use the limit definition of the derivative to find $f'(a)$ for $f(x) = \dfrac{1}{x}$, $a \ne 0$.
