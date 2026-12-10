@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import text
 
+from app.accounts.router import router as accounts_router
 from app.core.db import SessionLocal
 from app.core.settings import settings
 
@@ -57,6 +58,7 @@ def create_app() -> FastAPI:
             db.execute(text("SELECT 1"))
         return {"ok": True}
 
+    app.include_router(accounts_router)
     _serve_web_app(app)
     return app
 
