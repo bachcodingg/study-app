@@ -4,9 +4,14 @@
 
 Solve an exam question on paper, photograph it, and get it marked step by step.
 
-This repository is at **Phase 0**. Before building an app, it tests the one thing the app depends
-on: can a model mark handwritten maths closely enough to a human? There are **no results yet**. The
-100 answers still have to be written and marked.
+This repository has two parts:
+
+- **Phase 0, the marking test** (`src/rehearse`). It tests the one thing the app depends on: can a
+  model mark handwritten maths closely enough to a human? There are **no results yet**. The 100
+  answers still have to be written and marked.
+- **Phase 1a, the web app** (`backend/`, `frontend/`). Week 1 is built: you can sign in by email
+  and install the app on a phone. Courses, questions and marking come next. See
+  [docs/deploy.md](docs/deploy.md).
 
 ## How marking works
 
@@ -19,7 +24,7 @@ on: can a model mark handwritten maths closely enough to a human? There are **no
 
 Human markers follow exactly the same rules, on a page that hides who wrote each answer.
 
-## Try it
+## Try the marking test
 
 Needs Python 3.11 or later.
 
@@ -50,6 +55,8 @@ The full procedure is in [docs/phase-0.md](docs/phase-0.md).
 | Path | Contents |
 |---|---|
 | `questions/` | 25 original questions in calculus and statistics, each with a marking scheme. SymPy recomputes all 24 final answers in the tests; the other question is a proof |
-| `src/rehearse/` | The code |
+| `src/rehearse/` | The marking test |
+| `backend/` | The web app's API: FastAPI, PostgreSQL |
+| `frontend/` | The web app: React, installable on a phone |
 | `data/` | Photos, marks and results. Private, never committed |
-| `docs/` | The procedure, and the interview guide |
+| `docs/` | The marking procedure, the interview guide, and how to run and deploy the app |
