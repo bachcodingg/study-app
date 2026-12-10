@@ -1,10 +1,15 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth";
+import { Course } from "./pages/Course";
 import { Home } from "./pages/Home";
 import { SignIn } from "./pages/SignIn";
 import { SignInLink } from "./pages/SignInLink";
 import { Welcome } from "./pages/Welcome";
+import { Loading } from "./ui";
+
+// Brings KaTeX, the largest dependency, so it loads when a question is first opened.
+const QuestionPage = lazy(() => import("./pages/QuestionPage").then((m) => ({ default: m.QuestionPage })));
 
 /** The token from an emailed link: /sign-in#t=... */
 function linkTokenIn(hash: string): string | null {
@@ -50,6 +55,15 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home me={me} />} />
+      <Route path="/courses/:code" element={<Course />} />
+      <Route
+        path="/questions/:slug"
+        element={
+          <Suspense fallback={<Loading />}>
+            <QuestionPage />
+          </Suspense>
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

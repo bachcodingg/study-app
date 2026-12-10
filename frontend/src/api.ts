@@ -47,3 +47,33 @@ export type Me = {
   adult_confirmed: boolean;
   needs_welcome: boolean;
 };
+
+export type Course = { code: string; name: string; description: string };
+export type Skill = { code: string; name: string; description: string };
+export type CourseDetail = Course & { skills: Skill[] };
+export type SkillRef = { code: string; name: string };
+
+export type QuestionSummary = {
+  slug: string;
+  title: string;
+  points: number;
+  minutes: number;
+  skill: SkillRef;
+};
+
+export type Question = QuestionSummary & {
+  course: { code: string; name: string };
+  body_md: string;
+  steps: number;
+};
+
+export type Criterion = {
+  key: string;
+  text: string;
+  points: number;
+  final: boolean;
+  alternatives: string[];
+  skill: SkillRef;
+};
+
+export type Scheme = { solution_md: string; criteria: Criterion[] };

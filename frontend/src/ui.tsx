@@ -1,13 +1,54 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import { Link } from "react-router-dom";
+import type { ApiError } from "./api";
 
-export function Page({ title, children }: { title: string; children: ReactNode }) {
+type Back = { to: string; label: string };
+
+export function Page({ title, back, children }: { title: string; back?: Back; children: ReactNode }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(2.5rem,env(safe-area-inset-top))] pb-10">
-      <p className="mb-8 text-sm font-semibold tracking-wide text-accent">Rehearse</p>
+      {back ? (
+        <Link to={back.to} className="mb-8 inline-flex min-h-11 items-center self-start text-sm font-medium text-accent hover:text-accent/80">
+          <span aria-hidden="true" className="mr-1.5">
+            ←
+          </span>
+          {back.label}
+        </Link>
+      ) : (
+        <p className="mb-8 flex min-h-11 items-center text-sm font-semibold tracking-wide text-accent">Rehearse</p>
+      )}
       <h1 className="mb-6 text-2xl font-semibold leading-tight">{title}</h1>
       {children}
     </main>
   );
+}
+
+export function Loading() {
+  return (
+    <p className="text-muted" aria-busy="true">
+      Loading…
+    </p>
+  );
+}
+
+export function Problem({ error }: { error: ApiError }) {
+  if (error.status === 401) {
+    return (
+      <ErrorText>
+        You were signed out.{" "}
+        <a href="/sign-in" className="underline underline-offset-4">
+          Sign in again
+        </a>
+        .
+      </ErrorText>
+    );
+  }
+  return <ErrorText>{error.message}</ErrorText>;
+}
+
+/** "5 marks · about 7 min" */
+export function marksAndMinutes(points: number, minutes: number): string {
+  return `${points} ${points === 1 ? "mark" : "marks"} · about ${minutes} min`;
 }
 
 export function Button({ className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {

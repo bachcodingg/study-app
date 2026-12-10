@@ -20,7 +20,10 @@ const ME = {
 
 beforeEach(() => {
   calls = [];
-  routes = { "GET /api/v1/me": () => [401, { detail: "Not signed in" }] };
+  routes = {
+    "GET /api/v1/me": () => [401, { detail: "Not signed in" }],
+    "GET /api/v1/courses": () => [200, []],
+  };
   sessionStorage.clear();
   window.history.replaceState(null, "", "/");
   vi.stubGlobal(
@@ -120,4 +123,68 @@ test("signs out", async () => {
 
   await user.click(await screen.findByRole("button", { name: "Sign out" }));
   expect(await screen.findByRole("heading", { name: "Sign in or create an account" })).toBeInTheDocument();
+});
+
+const CALCULUS = { code: "calculus", name: "Calculus", description: "Limits, derivatives and integrals." };
+const SUMMARY = { slug: "calc-13", title: "Integration by parts", points: 6, minutes: 8, skill: { code: "parts", name: "Integration by parts" } };
+
+test("browses from a course to a question, and shows the scheme only when asked", async () => {
+  routes["GET /api/v1/me"] = () => [200, ME];
+  routes["GET /api/v1/courses"] = () => [200, [CALCULUS]];
+  routes["GET /api/v1/courses/calculus"] = () => [
+    200,
+    {
+      ...CALCULUS,
+      skills: [
+        { code: "limits", name: "Limits", description: "" },
+        { code: "parts", name: "Integration by parts", description: "" },
+      ],
+    },
+  ];
+  routes["GET /api/v1/courses/calculus/questions"] = () => [200, [SUMMARY]];
+  routes["GET /api/v1/questions/calc-13"] = () => [
+    200,
+    { ...SUMMARY, course: { code: "calculus", name: "Calculus" }, body_md: "Evaluate $\\int_0^1 x e^{2x}\\,dx$.", steps: 2 },
+  ];
+  routes["GET /api/v1/questions/calc-13/scheme"] = () => [
+    200,
+    {
+      solution_md: "By parts with $u = x$.",
+      criteria: [
+        { key: "a", text: "Chooses $u = x$.", points: 1, final: false, alternatives: ["Tabular integration."], skill: SUMMARY.skill },
+        { key: "b", text: "The value is $(e^2+1)/4$.", points: 2, final: true, alternatives: [], skill: SUMMARY.skill },
+      ],
+    },
+  ];
+  const user = userEvent.setup();
+  start();
+
+  await user.click(await screen.findByRole("link", { name: /Calculus/ }));
+  expect(await screen.findByRole("heading", { name: "Calculus" })).toBeInTheDocument();
+  // Skills without questions are left out.
+  expect(screen.getByRole("heading", { name: "Integration by parts" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Limits" })).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole("link", { name: /Integration by parts.*6 marks · about 8 min/ }));
+  expect(await screen.findByRole("heading", { name: "Integration by parts" })).toBeInTheDocument();
+  expect(document.querySelector(".katex")).not.toBeNull();
+  expect(calls.some((c) => c.path.endsWith("/scheme"))).toBe(false);
+  expect(screen.queryByText(/Worked solution/)).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Show the marking scheme" }));
+  expect(await screen.findByRole("heading", { name: "Worked solution" })).toBeInTheDocument();
+  expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(
+    expect.arrayContaining([expect.stringMatching(/^Step a1 mark/), expect.stringMatching(/^Step bfinal answer2 marks/)]),
+  );
+  expect(screen.getByText("Tabular integration.")).toBeInTheDocument();
+
+  await user.click(screen.getByRole("link", { name: /Calculus/ }));
+  expect(await screen.findByRole("heading", { name: "Calculus" })).toBeInTheDocument();
+});
+
+test("an unknown question says so", async () => {
+  routes["GET /api/v1/me"] = () => [200, ME];
+  routes["GET /api/v1/questions/nope-01"] = () => [404, { detail: "No such question" }];
+  start("/questions/nope-01");
+  expect(await screen.findByRole("alert")).toHaveTextContent("No such question");
 });
