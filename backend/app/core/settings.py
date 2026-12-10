@@ -59,6 +59,21 @@ class Settings:
     static_dir: str | None = field(default_factory=lambda: os.environ.get("REHEARSE_STATIC_DIR"))
     # Holds courses/ and questions/: the repository root on a laptop, a copy in the container.
     content_dir: str = field(default_factory=lambda: _env("CONTENT_DIR", str(REPO_ROOT)))
+    # Marking by model: haiku, sonnet or opus (the Phase 0 names), or empty for none. Empty
+    # until Gate 1 says which model marks well enough; students then mark against the scheme.
+    marking_model: str = field(default_factory=lambda: _env("MARKING_MODEL", ""))
+    marking_effort: str = field(default_factory=lambda: _env("MARKING_EFFORT", "medium"))
+    # Hard monthly caps on model spending, in dollars: per student, and for the whole app.
+    ai_budget_user_usd: float = field(
+        default_factory=lambda: float(_env("AI_BUDGET_USER_USD", "3"))
+    )
+    ai_budget_total_usd: float = field(
+        default_factory=lambda: float(_env("AI_BUDGET_TOTAL_USD", "50"))
+    )
+    # The background thread that marks answers and deletes old photos. Off in tests.
+    worker: bool = field(default_factory=lambda: _env("WORKER", "on") == "on")
+    # Photos of answers are deleted after this many days.
+    photo_days: int = field(default_factory=lambda: int(_env("PHOTO_DAYS", "90")))
 
     @property
     def production(self) -> bool:
@@ -71,6 +86,10 @@ class Settings:
             raise RuntimeError("REHEARSE_MAIL=smtp needs REHEARSE_SMTP_HOST")
         if self.smtp_tls not in ("starttls", "ssl", "none"):
             raise RuntimeError("REHEARSE_SMTP_TLS must be starttls, ssl or none")
+        if self.marking_model not in ("", "haiku", "sonnet", "opus"):
+            raise RuntimeError("REHEARSE_MARKING_MODEL must be haiku, sonnet, opus or empty")
+        if self.marking_effort not in ("low", "medium", "high", "xhigh", "max"):
+            raise RuntimeError("REHEARSE_MARKING_EFFORT must be low, medium, high, xhigh or max")
         if self.production:
             if self.secret_key == DEV_SECRET or len(self.secret_key) < 32:
                 raise RuntimeError("REHEARSE_SECRET_KEY must be set, 32 characters or more")

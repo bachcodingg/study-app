@@ -1,8 +1,10 @@
-"""Questions and their marking schemes.
+"""Questions and their marking schemes; attempts at them, their photos and their marks.
 
 A scheme is a list of criteria: yes/no steps worth 1 or 2 marks, each showing one skill.
 Students only ever see verified questions. A question is never deleted, because attempts
-and marks will point at it; one that leaves the bank is retired.
+and marks point at it; one that leaves the bank is retired.
+
+A mark is never edited, so every estimate built on marks can be recomputed later.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -28,6 +31,11 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.db import Base, now
 
 STATUSES = ("draft", "verified", "retired")
+# open: being solved. marking: waiting for the model. self: the student marks it against the
+# scheme (no model, or the model failed twice). marked: done.
+ATTEMPT_STATUSES = ("open", "marking", "self", "marked")
+VERDICTS = ("yes", "no", "unreadable")
+MARKERS = ("model", "self")
 
 
 class Question(Base):
@@ -77,3 +85,87 @@ class Criterion(Base):
     final: Mapped[bool] = mapped_column(Boolean, default=False)
 
     question: Mapped[Question] = relationship(back_populates="criteria")
+
+
+class Attempt(Base):
+    """One go at one question, by one student."""
+
+    __tablename__ = "attempt"
+    __table_args__ = (
+        CheckConstraint(f"status IN {ATTEMPT_STATUSES}", name="status"),
+        CheckConstraint(f"marker IN {MARKERS}", name="marker"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("user_account.id", ondelete="CASCADE"), index=True
+    )
+    question_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("question.id"), index=True)
+    status: Mapped[str] = mapped_column(String(10), default="open")
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    marked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # 0 = no help. The help ladder (week 7) raises it; helped answers count for less.
+    help_level: Mapped[int] = mapped_column(Integer, default=0)
+    # The student had seen this question's scheme before, in an earlier attempt.
+    seen_before: Mapped[bool] = mapped_column(Boolean, default=False)
+    marker: Mapped[str | None] = mapped_column(String(10))
+    score: Mapped[int | None] = mapped_column(Integer)  # added up by code from the marks
+    max_score: Mapped[int] = mapped_column(Integer)
+    # Model marking: the final answer copied from the page, and whether code's check of it
+    # disagrees with the model's verdict (then the result says "please check").
+    final_answer: Mapped[list[str] | None] = mapped_column(JSON)
+    please_check: Mapped[bool] = mapped_column(Boolean, default=False)
+    # The worker's claim and its tries, so a crash mid-marking is picked up again.
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    marking_tries: Mapped[int] = mapped_column(Integer, default=0)
+    marking_error: Mapped[str | None] = mapped_column(String(300))
+    # Why the student marks it: off (no model marking), no-photo, failed or budget.
+    self_reason: Mapped[str | None] = mapped_column(String(10))
+
+    photos: Mapped[list[Photo]] = relationship(
+        order_by="Photo.position", cascade="all, delete-orphan", lazy="selectin"
+    )
+    marks: Mapped[list[Mark]] = relationship(cascade="all, delete-orphan", lazy="selectin")
+
+
+class Photo(Base):
+    """A page of an answer: re-encoded JPEG, upright, no metadata. Deleted after 90 days."""
+
+    __tablename__ = "photo"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    attempt_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("attempt.id", ondelete="CASCADE"), index=True
+    )
+    position: Mapped[int] = mapped_column(Integer)
+    jpeg: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)  # loaded when served
+    width: Mapped[int] = mapped_column(Integer)
+    height: Mapped[int] = mapped_column(Integer)
+    warnings: Mapped[list[str]] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
+
+
+class Mark(Base):
+    """The verdict on one step of one attempt. Never edited."""
+
+    __tablename__ = "mark"
+    __table_args__ = (
+        UniqueConstraint("attempt_id", "criterion_id"),
+        CheckConstraint(f"verdict IN {VERDICTS}", name="verdict"),
+        CheckConstraint(f"marker IN {MARKERS}", name="marker"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    attempt_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("attempt.id", ondelete="CASCADE"), index=True
+    )
+    criterion_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("criterion.id"), index=True)
+    verdict: Mapped[str] = mapped_column(String(12))
+    quote: Mapped[str] = mapped_column(Text, default="")  # the line of the page that decides it
+    reason: Mapped[str] = mapped_column(Text, default="")
+    error_type: Mapped[str | None] = mapped_column(String(20))
+    marker: Mapped[str] = mapped_column(String(10))
+    model: Mapped[str | None] = mapped_column(String(60))
+    prompt_version: Mapped[str | None] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)

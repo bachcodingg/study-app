@@ -14,14 +14,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session as DbSession
 
 from app.core.db import SessionLocal, now
 from app.core.settings import settings
 from app.courses.models import Course, Skill
 from app.rehearsal.content import Bank, ContentError, QuestionFile, load_bank
-from app.rehearsal.models import Criterion, Question
+from app.rehearsal.models import Criterion, Mark, Question
 
 ORIGIN = "written"  # the bank in the repository
 
@@ -151,9 +151,18 @@ def _import_question(
             final=step.final,
         )
         criteria.append(criterion)
-    # Steps that left the file are deleted with the orphan cascade. Once marks exist (week 3),
-    # a changed scheme will need a new version of the question instead.
-    changed |= bool(existing)
+    # Steps that left the file are deleted with the orphan cascade, unless they have marks:
+    # marks are never changed, so a scheme that has been used keeps its steps.
+    if existing:
+        ids = [c.id for c in existing.values()]
+        used = db.scalar(select(func.count()).select_from(Mark).where(Mark.criterion_id.in_(ids)))
+        if used:
+            keys = ", ".join(sorted(existing))
+            raise ContentError(
+                f"{file.id}.yaml: step {keys} already has marks, so it cannot be removed. "
+                "Keep the step, or give the new scheme a new question id."
+            )
+        changed = True
     question.criteria = criteria
 
     if is_new:
@@ -173,7 +182,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Question bank not imported: {error}", file=sys.stderr)
         return 1
     with SessionLocal() as db:
-        print(import_bank(db, bank))
+        try:
+            print(import_bank(db, bank))
+        except ContentError as error:
+            db.rollback()
+            print(f"Question bank not imported: {error}", file=sys.stderr)
+            return 1
     return 0
 
 

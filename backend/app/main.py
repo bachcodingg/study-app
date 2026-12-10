@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -13,6 +14,7 @@ from app.accounts.router import router as accounts_router
 from app.core.db import SessionLocal
 from app.core.settings import settings
 from app.courses.router import router as courses_router
+from app.rehearsal import worker
 from app.rehearsal.router import router as rehearsal_router
 
 log = logging.getLogger("rehearse")
@@ -21,8 +23,16 @@ SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 CSRF_HEADER = "x-requested-with"
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    if settings.worker:
+        worker.start()
+    yield
+
+
 def create_app() -> FastAPI:
     app = FastAPI(
+        lifespan=lifespan,
         title="Rehearse API",
         version="0.1.0",
         docs_url=None if settings.production else "/api/docs",
