@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 DEV_SECRET = "dev-only-not-a-secret"
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _database_url() -> str:
@@ -55,6 +57,8 @@ class Settings:
     )
     # The built web app, served by the API in a single container. Unset in development.
     static_dir: str | None = field(default_factory=lambda: os.environ.get("REHEARSE_STATIC_DIR"))
+    # Holds courses/ and questions/: the repository root on a laptop, a copy in the container.
+    content_dir: str = field(default_factory=lambda: _env("CONTENT_DIR", str(REPO_ROOT)))
 
     @property
     def production(self) -> bool:
