@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Paper and ink: a calm page for working through exam questions. System fonts only, so
+   no font service sees who opens the app. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-paper: #fafaf7;
+  --color-ink: #1c1b2e;
+  --color-muted: #5b5a6e;
+  --color-line: #e4e3dc;
+  --color-accent: #312e81;
+  --color-accent-soft: #e0e7ff;
+  --color-danger: #b42318;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
