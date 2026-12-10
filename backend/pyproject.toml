@@ -7,9 +7,14 @@ name = "rehearse-app"
 version = "0.1.0"
 description = "Rehearse web app: the API and the background work behind it"
 requires-python = ">=3.12"
+# Also needs the Phase 0 package in the repository root, for its marker and photo checks:
+#   pip install -e .. -e ".[dev]"
+# (not listed here, because pip cannot name a local folder in a portable way).
 dependencies = [
   "alembic>=1.14",
+  "anthropic>=2,<3",
   "fastapi>=0.115",
+  "pillow>=11",
   "psycopg[binary]>=3.2",
   "pydantic>=2.11",
   "pyyaml>=6",

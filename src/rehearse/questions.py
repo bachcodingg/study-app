@@ -40,7 +40,7 @@ class Answer(Strict):
 
 class Question(Strict):
     id: str = Field(pattern=r"^[a-z]+-\d\d$")
-    course: Literal["calculus", "statistics"]
+    course: str = Field(pattern=r"^[a-z][a-z0-9-]*$")  # a file in courses/
     title: Text
     skill: str | None = None  # for the web app; the marking test ignores it
     minutes: int = Field(ge=2, le=40)

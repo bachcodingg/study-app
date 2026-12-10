@@ -18,12 +18,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     REHEARSE_STATIC_DIR=/app/static \
     REHEARSE_CONTENT_DIR=/app/content
 WORKDIR /app
+# The Phase 0 package: the app marks with exactly the marker that Phase 0 measured.
+COPY pyproject.toml README.md /phase0/
+COPY src /phase0/src
 COPY backend/pyproject.toml backend/alembic.ini ./
 COPY backend/app ./app
 COPY backend/migrations ./migrations
 COPY courses ./content/courses
 COPY questions ./content/questions
-RUN pip install --no-cache-dir . && useradd --create-home app
+RUN pip install --no-cache-dir /phase0 . && useradd --create-home app
 COPY --from=web /web/dist ./static
 USER app
 EXPOSE 8000

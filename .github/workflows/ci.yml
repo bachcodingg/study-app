@@ -46,7 +46,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev]"
+      - run: pip install -e .. -e ".[dev]"  # the Phase 0 marker, then the app
       - run: ruff check .
       - run: ruff format --check .
       - name: Tests on SQLite
