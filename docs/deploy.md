@@ -1,6 +1,6 @@
 # Running and deploying the web app
 
-Phase 1a, week 1: sign in by email, on a phone. The app has no courses yet.
+Phase 1a, weeks 1 and 2: sign in by email on a phone, then browse the courses and open a question.
 
 ## On a laptop
 
@@ -12,6 +12,7 @@ python -m venv .venv
 .venv\Scripts\activate            # Mac or Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 alembic upgrade head
+python -m app.rehearsal.importer   # the question bank, from courses/ and questions/
 uvicorn app.main:app --reload     # http://127.0.0.1:8000/api/docs
 ```
 
@@ -25,7 +26,26 @@ On a laptop, emails are not sent. They are written to the API's terminal, so the
 code appear there. The database is `backend/rehearse.db`; delete it and run `alembic upgrade head`
 to start again.
 
+Run the importer again after changing a file in `courses/` or `questions/`. On Render it runs on
+every deploy.
+
 Tests: `pytest` in `backend`, `npm test` in `frontend`.
+
+## The question bank
+
+The questions live in the repository as YAML, one file per question (`questions/`), and one file
+per course with its skills (`courses/`). The importer brings the database in line with them:
+
+| You change | The app |
+|---|---|
+| A question's text or scheme | Updates it in place |
+| A new file | Adds it |
+| A deleted file | Retires the question: hidden, but kept for the marks that point at it |
+| A skill removed from a course file | Hides the skill |
+| Anything invalid (unknown skill, wrong file name, steps out of order) | Imports nothing and stops; on Render the old version stays up |
+
+Each question names its main `skill`. A step that tests something else names its own. The Phase 0
+marking test reads the same files and ignores `skill`.
 
 ## Sign-in
 
