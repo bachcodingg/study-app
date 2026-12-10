@@ -29,3 +29,18 @@ def clean_db():
 def client():
     with TestClient(app, headers={"X-Requested-With": "rehearse"}) as c:
         yield c
+
+
+@pytest.fixture
+def signed_in(client):
+    """A client with a session, made the way a person makes one: by the emailed code."""
+    import re
+
+    from app.accounts import service
+
+    service._by_ip.clear()
+    r = client.post("/api/v1/auth/link", json={"email": "ada@example.org"})
+    code = re.search(r"code: (\d{3} \d{3})", mail.SENT[-1]["body"]).group(1)
+    verify = {"request_id": r.json()["request_id"], "code": code}
+    assert client.post("/api/v1/auth/verify", json=verify).status_code == 200
+    return client

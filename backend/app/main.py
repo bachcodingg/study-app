@@ -12,6 +12,8 @@ from sqlalchemy import text
 from app.accounts.router import router as accounts_router
 from app.core.db import SessionLocal
 from app.core.settings import settings
+from app.courses.router import router as courses_router
+from app.rehearsal.router import router as rehearsal_router
 
 log = logging.getLogger("rehearse")
 
@@ -59,6 +61,8 @@ def create_app() -> FastAPI:
         return {"ok": True}
 
     app.include_router(accounts_router)
+    app.include_router(courses_router)
+    app.include_router(rehearsal_router)
     _serve_web_app(app)
     return app
 
