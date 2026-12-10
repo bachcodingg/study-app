@@ -9,8 +9,9 @@ This repository has two parts:
 - **Phase 0, the marking test** (`src/rehearse`). It tests the one thing the app depends on: can a
   model mark handwritten maths closely enough to a human? There are **no results yet**. The 100
   answers still have to be written and marked.
-- **Phase 1a, the web app** (`backend/`, `frontend/`). Week 1 is built: you can sign in by email
-  and install the app on a phone. Courses, questions and marking come next. See
+- **Phase 1a, the web app** (`backend/`, `frontend/`). Weeks 1 and 2 are built: you can sign in
+  by email, install the app on a phone, browse two courses by skill, open any of the 25 questions
+  and compare your paper answer with its marking scheme. Marking photos comes next. See
   [docs/deploy.md](docs/deploy.md).
 
 ## How marking works
