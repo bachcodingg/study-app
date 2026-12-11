@@ -10,6 +10,7 @@ import { Loading } from "./ui";
 
 // Brings KaTeX, the largest dependency, so it loads when a question is first opened.
 const QuestionPage = lazy(() => import("./pages/QuestionPage").then((m) => ({ default: m.QuestionPage })));
+const AttemptPage = lazy(() => import("./pages/AttemptPage").then((m) => ({ default: m.AttemptPage })));
 
 /** The token from an emailed link: /sign-in#t=... */
 function linkTokenIn(hash: string): string | null {
@@ -56,6 +57,14 @@ export function App() {
     <Routes>
       <Route path="/" element={<Home me={me} />} />
       <Route path="/courses/:code" element={<Course />} />
+      <Route
+        path="/attempts/:id"
+        element={
+          <Suspense fallback={<Loading />}>
+            <AttemptPage />
+          </Suspense>
+        }
+      />
       <Route
         path="/questions/:slug"
         element={

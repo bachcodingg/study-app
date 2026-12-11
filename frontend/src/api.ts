@@ -61,10 +61,21 @@ export type QuestionSummary = {
   skill: SkillRef;
 };
 
+export type AttemptStatus = "open" | "marking" | "self" | "marked";
+
+export type AttemptSummary = {
+  id: string;
+  status: AttemptStatus;
+  score: number | null;
+  max_score: number;
+  started_at: string;
+};
+
 export type Question = QuestionSummary & {
   course: { code: string; name: string };
   body_md: string;
   steps: number;
+  attempts: AttemptSummary[];
 };
 
 export type Criterion = {
@@ -77,3 +88,35 @@ export type Criterion = {
 };
 
 export type Scheme = { solution_md: string; criteria: Criterion[] };
+
+export type Verdict = "yes" | "no" | "unreadable";
+
+export type MarkOut = {
+  key: string;
+  verdict: Verdict;
+  points: number;
+  earned: number;
+  quote: string;
+  reason: string;
+  error_type: string | null;
+};
+
+export type Attempt = {
+  id: string;
+  status: AttemptStatus;
+  question: Question;
+  started_at: string;
+  submitted_at: string | null;
+  marked_at: string | null;
+  seen_before: boolean;
+  photos: { id: string; warnings: string[] }[];
+  max_score: number;
+  score: number | null;
+  marker: "model" | "self" | null;
+  please_check: boolean;
+  final_answer: string[] | null;
+  self_reason: "off" | "no-photo" | "failed" | "budget" | null;
+  model_marks: boolean;
+  scheme: Scheme | null;
+  marks: MarkOut[] | null;
+};

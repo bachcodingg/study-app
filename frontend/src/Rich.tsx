@@ -20,7 +20,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return text.split(TOKEN).map((part, i) => {
     const key = `${keyPrefix}-${i}`;
     if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
-      return <span key={key} className="my-3 block overflow-x-auto" dangerouslySetInnerHTML={{ __html: mathHtml(part.slice(2, -2), true) }} />;
+      return <span key={key} className="my-3 block overflow-x-auto overflow-y-hidden py-1" dangerouslySetInnerHTML={{ __html: mathHtml(part.slice(2, -2), true) }} />;
     }
     if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
       return <span key={key} dangerouslySetInnerHTML={{ __html: mathHtml(part.slice(1, -1), false) }} />;
@@ -47,7 +47,7 @@ export function Rich({ text, className = "" }: { text: string; className?: strin
   return (
     <div className={`space-y-3 leading-relaxed ${className}`}>
       {paragraphs.map((paragraph, p) => (
-        <p key={p} className="overflow-x-auto">
+        <p key={p} className="overflow-x-auto overflow-y-hidden py-0.5">
           {lines(paragraph).map((line, l) => (
             <span key={l} className={l > 0 ? "mt-1 block" : undefined}>
               {inline(line, `${p}-${l}`)}
