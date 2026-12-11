@@ -37,3 +37,8 @@ services:
         sync: false
       - key: REHEARSE_MAIL_FROM
         sync: false
+      # Marking by model: leave both empty until Gate 1 chooses a model (docs/deploy.md).
+      - key: REHEARSE_MARKING_MODEL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

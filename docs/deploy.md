@@ -1,6 +1,7 @@
 # Running and deploying the web app
 
-Phase 1a, weeks 1 and 2: sign in by email on a phone, then browse the courses and open a question.
+Phase 1a, weeks 1 to 3: sign in by email on a phone, browse the courses, open a question, photograph
+your answer and get marks step by step.
 
 ## On a laptop
 
@@ -10,7 +11,7 @@ Two terminals, from the repository root.
 cd backend
 python -m venv .venv
 .venv\Scripts\activate            # Mac or Linux: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e .. -e ".[dev]"     # the Phase 0 package (its marker), then the app
 alembic upgrade head
 python -m app.rehearsal.importer   # the question bank, from courses/ and questions/
 uvicorn app.main:app --reload     # http://127.0.0.1:8000/api/docs
@@ -46,6 +47,39 @@ per course with its skills (`courses/`). The importer brings the database in lin
 
 Each question names its main `skill`. A step that tests something else names its own. The Phase 0
 marking test reads the same files and ignores `skill`.
+
+## Marking
+
+You start a question, solve it on paper, photograph the page (up to four pages) and hand it in.
+
+| Who marks | When |
+|---|---|
+| The model | `REHEARSE_MARKING_MODEL` is set, the answer has a photo, and the monthly budget allows it |
+| You, against the scheme | Otherwise: no model chosen yet, no photo, two failed tries, or the budget is used up. You can also choose it |
+
+**Marking by model is off** until Gate 1 says which model marks well enough. To switch it on, set
+`REHEARSE_MARKING_MODEL` to `haiku`, `sonnet` or `opus` (the Phase 0 names) and `ANTHROPIC_API_KEY`.
+The app then sends exactly the Phase 0 request: the same instructions, rules, output schema and
+effort (`REHEARSE_MARKING_EFFORT`, default `medium`). The model gives yes, no or unreadable per
+step; code adds up. If code's check of the final answer disagrees with the model, the result says
+"please check".
+
+Before other students' answers are marked, read the blueprint's note on EU hosting: the direct API
+does not keep processing in the EU.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `REHEARSE_AI_BUDGET_USER_USD` | 3 | Most a student's model calls may cost in a calendar month |
+| `REHEARSE_AI_BUDGET_TOTAL_USD` | 50 | Most all model calls may cost in a calendar month |
+| `REHEARSE_PHOTO_DAYS` | 90 | Photos are deleted after this; the marks stay |
+
+Every call is recorded in the `llm_call` table with its tokens and cost. Photos are stored in the
+database, after being turned upright, shrunk to at most 2000 pixels and stripped of all metadata,
+so about 0.3 to 0.6 MB each. Marking runs in a background thread of the web process. A marking
+interrupted by a restart is picked up again after five minutes.
+
+A question's scheme can be edited in place after it has marks, but a step with marks cannot be
+removed: the importer stops and says so. Give a reworked scheme a new question id instead.
 
 ## Sign-in
 
@@ -89,7 +123,8 @@ Sign-in depends on email arriving and not landing in spam. You need:
 | `REHEARSE_MAIL_FROM` | `Rehearse <sign-in@your-domain>` |
 
 `REHEARSE_SECRET_KEY` and `DATABASE_URL` are filled in by Render. Optional:
-`REHEARSE_SMTP_PORT` (587) and `REHEARSE_SMTP_TLS` (`starttls`, `ssl` or `none`).
+`REHEARSE_SMTP_PORT` (587) and `REHEARSE_SMTP_TLS` (`starttls`, `ssl` or `none`). Leave
+`REHEARSE_MARKING_MODEL` and `ANTHROPIC_API_KEY` empty until Gate 1 (see Marking above).
 
 3. Every push to `main` deploys. The service refuses to start in production without a secret key,
    an SMTP server or an `https://` address, and says which is missing in the log.
