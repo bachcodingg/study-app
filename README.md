@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/bachcodingg/study-app/actions/workflows/ci.yml/badge.svg)](https://github.com/bachcodingg/study-app/actions/workflows/ci.yml)
 
-
+Solve an exam question on paper, photograph it, and get it marked step by step.
 
 This repository has two parts:
 
