@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   phase-0:
-   
+    # The marking test (src/rehearse).
     runs-on: ubuntu-latest
     strategy:
       matrix:
